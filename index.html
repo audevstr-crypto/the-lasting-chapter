@@ -1,0 +1,225 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#180b10">
+<title>The Lasting Chapter</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#10090d;color:#f7eadb;
+ font-family:Georgia,serif;min-height:100vh;
+}
+button{cursor:pointer;font-family:inherit}
+.page{
+ min-height:100vh;padding:45px 22px;
+ display:none;align-items:center;justify-content:center;
+ text-align:center;flex-direction:column;
+ background:radial-gradient(ellipse at top,#54202e 0%,#211017 48%,#10090d 100%);
+}
+.page.active{display:flex}
+.gold{color:#d8b46b}
+.kicker{letter-spacing:5px;font-size:10px;color:#d8b46b}
+h1{font-size:clamp(38px,10vw,65px);font-weight:normal;line-height:1.1;margin:25px 0}
+h2{font-weight:normal;font-size:30px}
+p{line-height:1.9;color:#ddc9bd;max-width:470px}
+button.main{
+ border:1px solid #c9a45e;background:#b38b4d;color:#180d10;
+ padding:15px 28px;border-radius:3px;
+ letter-spacing:2px;font-size:11px;margin-top:22px;
+}
+button.main:active{transform:scale(.97)}
+button.secondary{
+ background:transparent;border:1px solid #9c754d;
+ color:#e9d2aa;padding:12px 20px;margin:8px;
+}
+.line{width:65px;height:1px;background:#c8a25e;margin:20px auto}
+.number{font-size:12px;letter-spacing:4px;color:#cba76b}
+.card{
+ width:100%;max-width:440px;padding:30px 23px;
+ border:1px solid #80603f;background:#1c1117;
+ box-shadow:0 15px 50px #0008;
+}
+.option{
+ display:block;width:100%;margin:12px 0;padding:15px;
+ background:#281820;color:#f2dfc9;
+ border:1px solid #674638;text-align:left;
+}
+.option:active,.option:hover{background:#53303a}
+.photo-grid{
+ display:grid;grid-template-columns:repeat(2,1fr);
+ gap:10px;width:100%;max-width:440px;margin:20px 0;
+}
+.photo-grid img{
+ width:100%;height:170px;object-fit:cover;
+ border:1px solid #b28b52;
+}
+.photo-placeholder{
+ height:170px;border:1px dashed #95744b;
+ display:flex;align-items:center;justify-content:center;
+ color:#c9a76c;font-size:12px;padding:10px;
+}
+.letter{
+ max-width:480px;text-align:left;line-height:2;
+ color:#ead8c7;font-size:15px;
+ border-left:1px solid #c7a05b;padding:20px;
+}
+input[type=file]{max-width:100%;margin:15px;color:#d9c6b5}
+footer{font-size:10px;letter-spacing:3px;color:#a98b71;margin-top:35px}
+</style>
+</head>
+<body>
+
+<section class="page active" id="intro">
+ <div class="kicker">A PRIVATE ANNIVERSARY EXPERIENCE</div>
+ <h1>THE LASTING<br><span class="gold">CHAPTER</span></h1>
+ <div class="line"></div>
+ <p>Some stories are too beautiful to be told in just one day. Tonight, let's turn the pages again.</p>
+ <div class="number">28 DECEMBER</div>
+ <button class="main" onclick="go('welcome')">OPEN OUR STORY</button>
+ <footer>HERHUBANDJOY · FOREVER IN PROGRESS</footer>
+</section>
+
+<section class="page" id="welcome">
+ <div class="kicker">CHAPTER I · THE BEGINNING</div>
+ <h1>Untuk<br><span class="gold">Istriku Sayanggg</span></h1>
+ <div class="line"></div>
+ <p>Aku menyiapkan sesuatu untukmu. Bukan sekadar hadiah, tetapi perjalanan kecil melewati kenangan yang selalu ingin kusimpan.</p>
+ <button class="main" onclick="go('quiz')">LET'S BEGIN</button>
+</section>
+
+<section class="page" id="quiz">
+ <div class="kicker">CHAPTER II · A LITTLE MEMORY GAME</div>
+ <div class="number" id="counter">QUESTION 01 / 03</div>
+ <div class="card">
+  <h2 id="question">Siap membuka kenangan kita?</h2>
+  <div id="answers"></div>
+  <p id="feedback"></p>
+  <button class="main" id="next" style="display:none" onclick="nextQuestion()">CONTINUE</button>
+ </div>
+ <p>Setiap kenangan punya tempat tersendiri di hati.</p>
+</section>
+
+<section class="page" id="gallery">
+ <div class="kicker">CHAPTER III · OUR LITTLE UNIVERSE</div>
+ <h1>Moments<br><span class="gold">Worth Keeping</span></h1>
+ <p>Beberapa momen mungkin sederhana, tetapi semuanya punya cerita.</p>
+ <div class="photo-grid" id="photos">
+  <div class="photo-placeholder">OUR MEMORY 01</div>
+  <div class="photo-placeholder">OUR MEMORY 02</div>
+  <div class="photo-placeholder">OUR MEMORY 03</div>
+  <div class="photo-placeholder">OUR MEMORY 04</div>
+ </div>
+ <label class="gold">Pilih foto untuk melihat preview di perangkat ini:</label>
+ <input type="file" id="upload" accept="image/*" multiple>
+ <button class="main" onclick="go('letter')">OPEN MY LETTER</button>
+</section>
+
+<section class="page" id="letter">
+ <div class="kicker">FINAL CHAPTER · A LETTER FROM MY HEART</div>
+ <h1>My Dearest<br><span class="gold">Love.</span></h1>
+ <div class="line"></div>
+ <div class="letter">
+  Untuk istriku sayanggg,
+
+  <br><br>
+  Happy anniversary wedding, 28 Desember.
+
+  <br><br>
+  Hari ini aku ingin mengajakmu berhenti sebentar dari segala kesibukan, lalu melihat kembali perjalanan yang sudah kita lalui.
+
+  <br><br>
+  Terima kasih karena telah menjadi bagian dari cerita ini. Terima kasih untuk setiap tawa, setiap percakapan, setiap perhatian kecil, dan setiap momen yang mungkin terlihat sederhana tetapi begitu berarti bagiku.
+
+  <br><br>
+  Aku tahu sebuah perjalanan tidak selalu berisi hari-hari yang sempurna. Ada perbedaan, ada kesalahpahaman, dan ada saat ketika kita harus belajar memahami satu sama lain lebih dalam.
+
+  <br><br>
+  Namun, satu hal yang ingin selalu aku jaga adalah rasa syukur karena kita memiliki kesempatan untuk terus menulis cerita bersama.
+
+  <br><br>
+  Jika suatu hari nanti kita membuka kembali halaman-halaman ini, aku berharap kita masih bisa tersenyum melihat betapa banyak hal yang sudah kita lewati.
+
+  <br><br>
+  Aku tidak menjanjikan setiap hari akan selalu mudah. Tetapi aku ingin terus belajar menjadi seseorang yang lebih baik, lebih sabar, dan lebih menghargai setiap cerita yang kita bangun.
+
+  <br><br>
+  Terima kasih sudah menjadi bagian dari THE LASTING CHAPTER.
+
+  <br><br>
+  Happy anniversary, istriku sayanggg.
+
+  <br><br>
+  With all my love,<br>
+  <span class="gold">herhubandjoy</span>
+ </div>
+ <button class="main" onclick="go('ending')">ONE LAST THING</button>
+</section>
+
+<section class="page" id="ending">
+ <div class="kicker">28 · 12 · OUR SPECIAL DAY</div>
+ <h1>To Be<br><span class="gold">Continued...</span></h1>
+ <div class="line"></div>
+ <p>Our story doesn't end here. This is only another beautiful page in a story I hope we keep writing.</p>
+ <h2 class="gold">Happy Anniversary</h2>
+ <p>Forever in this chapter.<br>— herhubandjoy</p>
+ <button class="secondary" onclick="go('intro')">READ OUR STORY AGAIN</button>
+ <footer>THE LASTING CHAPTER · 2026</footer>
+</section>
+
+<script>
+const pages=['intro','welcome','quiz','gallery','letter','ending'];
+function go(id){
+ pages.forEach(p=>document.getElementById(p).classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ window.scrollTo(0,0);
+}
+
+const questions=[
+ {q:"Apa yang paling berharga dari sebuah hubungan?",a:["Kenangan dan kebersamaan","Hadiah yang mahal","Hal-hal yang terlihat sempurna"],correct:0},
+ {q:"Kalau kita membuka kembali album kenangan, apa yang ingin kita lihat?",a:["Semua perjalanan yang sudah dilalui","Hanya foto terbaik","Hanya hari-hari istimewa"],correct:0},
+ {q:"Apa yang ingin kita lakukan setelah anniversary ini?",a:["Berhenti menulis cerita","Membuat lebih banyak kenangan bersama","Melupakan semua halaman lama"],correct:1}
+];
+let qi=0;
+function renderQuestion(){
+ let q=questions[qi];
+ document.getElementById('counter').textContent=`QUESTION 0${qi+1} / 03`;
+ document.getElementById('question').textContent=q.q;
+ document.getElementById('feedback').textContent='';
+ document.getElementById('next').style.display='none';
+ document.getElementById('answers').innerHTML='';
+ q.a.forEach((a,i)=>{
+  let b=document.createElement('button');
+  b.className='option';b.textContent=a;
+  b.onclick=()=>{
+   document.querySelectorAll('.option').forEach(x=>x.disabled=true);
+   document.getElementById('feedback').textContent=
+    i===q.correct?'A little memory unlocked. ❤️':'Every answer is part of our story. ❤️';
+   document.getElementById('next').style.display='inline-block';
+  };
+  document.getElementById('answers').appendChild(b);
+ });
+}
+function nextQuestion(){
+ qi++;
+ if(qi<questions.length)renderQuestion();
+ else go('gallery');
+}
+renderQuestion();
+
+document.getElementById('upload').addEventListener('change',function(){
+ const files=Array.from(this.files).slice(0,20);
+ const grid=document.getElementById('photos');
+ grid.innerHTML='';
+ files.forEach(file=>{
+  const img=document.createElement('img');
+  img.alt='Our memory';
+  img.src=URL.createObjectURL(file);
+  grid.appendChild(img);
+ });
+});
+</script>
+</body>
+</html>
